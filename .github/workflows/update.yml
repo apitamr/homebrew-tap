@@ -1,0 +1,29 @@
+# Takes over a new release of gitseeker once it installs.
+name: Update
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Homebrew/actions/setup-homebrew@main
+      - run: |
+          ./update.sh
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Update gitseeker to $(sed -n 's|.*/v\([0-9.]*\)/.*|\1|p' Formula/gitseeker.rb | head -1)"
+          brew tap apitamr/tap "$PWD"
+          brew trust apitamr/tap
+          brew install apitamr/tap/gitseeker
+          brew test apitamr/tap/gitseeker
+          git push
