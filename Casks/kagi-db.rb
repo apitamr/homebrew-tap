@@ -1,6 +1,6 @@
 cask "kagi-db" do
-  version "0.18.0"
-  sha256 "f435a52acd505ac115dc70a964d1f0e46327a602ca07b062d28325ed48eee156"
+  version "0.18.1"
+  sha256 "2c3fe1e4db1eb46b795c72cb0eded69dd52c4118c76338fe00dc9aa3f6079470"
 
   url "https://github.com/apitamr/kagi/releases/download/v#{version}/kagi-#{version}.dmg"
   name "Kagi"
