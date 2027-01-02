@@ -3,7 +3,7 @@ name: Update
 
 on:
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -13,9 +13,16 @@ jobs:
   update:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      kagi: ${{ steps.kagi.outputs.outdated }}
     steps:
       # This also checks out the tap, in the working directory.
       - uses: Homebrew/actions/setup-homebrew@main
+      # So a Mac is only started for a new Kagi.
+      - id: kagi
+        run: |
+          latest=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/apitamr/kagi/releases/latest | sed 's|.*/v||')
+          grep -qF "version \"$latest\"" Casks/kagi-db.rb || echo outdated=true >> "$GITHUB_OUTPUT"
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -32,7 +39,7 @@ jobs:
   # On a Mac, as the cask installs nowhere else. After the other job, which pushes too.
   kagi:
     needs: update
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.update.outputs.kagi == 'true' }}
     runs-on: macos-15
     timeout-minutes: 20
     steps:

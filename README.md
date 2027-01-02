@@ -18,4 +18,4 @@ brew install --cask apitamr/tap/kagi-db
 
 ## Updates
 
-A workflow looks for new releases every day. To take one over at once, run "Update" under Actions, or `./update.sh` for gitseeker and `./update-kagi-db.sh` for Kagi.
+A workflow looks for new releases every hour. To take one over at once, run "Update" under Actions, or `./update.sh` for gitseeker and `./update-kagi-db.sh` for Kagi.
