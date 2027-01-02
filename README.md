@@ -11,11 +11,11 @@ brew install apitamr/tap/gitseeker
 ## Kagi
 
 ```sh
-brew install --cask apitamr/tap/kagi
+brew install --cask apitamr/tap/kagi-db
 ```
 
 [Kagi](https://kagidb.com) is a database client. It needs macOS 13 or later on Apple silicon, and updates itself.
 
 ## Updates
 
-A workflow looks for new releases every day. To take one over at once, run "Update" under Actions, or `./update.sh` for gitseeker and `./update-kagi.sh` for Kagi.
+A workflow looks for new releases every day. To take one over at once, run "Update" under Actions, or `./update.sh` for gitseeker and `./update-kagi-db.sh` for Kagi.

@@ -40,13 +40,13 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ./update-kagi.sh
+          ./update-kagi-db.sh
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qam "Update kagi to $(sed -n 's/^  version "\(.*\)"/\1/p' Casks/kagi.rb)"
-          brew audit --cask --strict --online apitamr/tap/kagi
-          brew install --cask apitamr/tap/kagi
+          git commit -qam "Update kagi-db to $(sed -n 's/^  version "\(.*\)"/\1/p' Casks/kagi-db.rb)"
+          brew audit --cask --strict --online apitamr/tap/kagi-db
+          brew install --cask apitamr/tap/kagi-db
           gh auth setup-git
           git pull -q --rebase origin main
           git push origin HEAD:main

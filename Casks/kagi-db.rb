@@ -1,4 +1,4 @@
-cask "kagi" do
+cask "kagi-db" do
   version "0.18.0"
   sha256 "f435a52acd505ac115dc70a964d1f0e46327a602ca07b062d28325ed48eee156"
 
