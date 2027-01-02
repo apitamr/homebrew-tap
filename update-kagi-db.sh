@@ -1,8 +1,8 @@
 #!/bin/sh
-# Sets the cask to the latest release of Kagi, or to the one given: ./update-kagi.sh [VERSION]
+# Sets the cask to the latest release of Kagi, or to the one given: ./update-kagi-db.sh [VERSION]
 set -eu
 cd "$(dirname "$0")"
-cask=Casks/kagi.rb
+cask=Casks/kagi-db.rb
 releases=https://github.com/apitamr/kagi/releases
 # The address of the latest release ends in its tag.
 version=${1:-$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$releases/latest" | sed 's|.*/v||')}

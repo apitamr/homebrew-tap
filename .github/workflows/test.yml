@@ -31,7 +31,10 @@ jobs:
     steps:
       - uses: Homebrew/actions/setup-homebrew@main
       - run: |
-          brew audit --cask --strict --online apitamr/tap/kagi
-          brew install --cask apitamr/tap/kagi
+          brew audit --cask --strict --online apitamr/tap/kagi-db
+          brew install --cask apitamr/tap/kagi-db
           spctl -a -vv -t exec /Applications/Kagi.app
-          brew uninstall --cask apitamr/tap/kagi
+          brew uninstall --cask apitamr/tap/kagi-db
+          # The name it had first still installs it.
+          brew install --cask apitamr/tap/kagi
+          brew list --cask --versions kagi-db
