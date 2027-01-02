@@ -1,8 +1,8 @@
 class Gitseeker < Formula
   desc "Terminal UI for git with vim keys, side by side diffs and staging by line"
   homepage "https://github.com/apitamr/gitseeker"
-  url "https://github.com/apitamr/gitseeker/releases/download/v0.6.1/gitseeker-macos-arm64.tar.gz"
-  sha256 "769c5668857032fdd0b4234d6186911d9741445c80e5a645da7654acf0ccdd56"
+  url "https://github.com/apitamr/gitseeker/releases/download/v0.6.2/gitseeker-macos-arm64.tar.gz"
+  sha256 "a9736da7553ac463ae890b7a4203157d1768559f7a0cf5ef7ad2a50544087592"
   license "MIT"
 
   depends_on "git"
@@ -14,12 +14,12 @@ class Gitseeker < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/apitamr/gitseeker/releases/download/v0.6.1/gitseeker-linux-arm64.tar.gz"
-      sha256 "68975f392012b1c16b9068b50f59018b73daaf4e40dfd8e1440e7bdd44c4635c"
+      url "https://github.com/apitamr/gitseeker/releases/download/v0.6.2/gitseeker-linux-arm64.tar.gz"
+      sha256 "bb06784f3346b77be2d5d0d0e637542437806d32fa74016d907c19963f8a549b"
     end
     on_intel do
-      url "https://github.com/apitamr/gitseeker/releases/download/v0.6.1/gitseeker-linux-x86_64.tar.gz"
-      sha256 "6db7c20ee97acb23b2912976afb55cc5438e44b9415338b5342cee2591acd962"
+      url "https://github.com/apitamr/gitseeker/releases/download/v0.6.2/gitseeker-linux-x86_64.tar.gz"
+      sha256 "0cab752da3cb6f4491b2681dee7963adcc940a7a23d97a4523b8a2c21ed9a9fe"
     end
   end
 
