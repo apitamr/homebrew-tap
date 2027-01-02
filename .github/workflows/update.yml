@@ -1,4 +1,4 @@
-# Takes over a new release of gitseeker once it installs.
+# Takes over a new release of gitseeker or Kagi once it installs.
 name: Update
 
 on:
@@ -27,4 +27,26 @@ jobs:
           brew install apitamr/tap/gitseeker
           brew test apitamr/tap/gitseeker
           gh auth setup-git
+          git push origin HEAD:main
+
+  # On a Mac, as the cask installs nowhere else. After the other job, which pushes too.
+  kagi:
+    needs: update
+    if: ${{ !cancelled() }}
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ./update-kagi.sh
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Update kagi to $(sed -n 's/^  version "\(.*\)"/\1/p' Casks/kagi.rb)"
+          brew audit --cask --strict --online apitamr/tap/kagi
+          brew install --cask apitamr/tap/kagi
+          gh auth setup-git
+          git pull -q --rebase origin main
           git push origin HEAD:main

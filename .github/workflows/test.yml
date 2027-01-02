@@ -24,3 +24,14 @@ jobs:
           brew audit --strict --online apitamr/tap/gitseeker
           brew install apitamr/tap/gitseeker
           brew test apitamr/tap/gitseeker
+
+  kagi:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - run: |
+          brew audit --cask --strict --online apitamr/tap/kagi
+          brew install --cask apitamr/tap/kagi
+          spctl -a -vv -t exec /Applications/Kagi.app
+          brew uninstall --cask apitamr/tap/kagi
